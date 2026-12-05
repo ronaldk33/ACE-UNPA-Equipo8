@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACE UNPA - Panel Administrativo</title>
+    <link rel="stylesheet" href="estilos.css">
+
+    <script>
+        // Verificar la sesión de demostración
+        if (sessionStorage.getItem("sesionActiva") !== "true") {
+            window.location.replace("index.html");
+        }
+    </script>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Menú lateral -->
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+            <img src="img/logo.png" alt="Logo Universidad">
+            <h2>ACE UNPA</h2>
+            <p>Panel administrativo</p>
+        </div>
+
+       
+<nav class="menu">
+
+    <p class="menu-titulo">GENERAL</p>
+
+    <button class="menu-item activo" data-seccion="inicio">
+        Inicio
+    </button>
+
+
+    <p class="menu-titulo">CONSTANCIAS Y CERTIFICADOS</p>
+
+    <button class="menu-item" disabled>
+        Registrar solicitud
+        <span class="candado">🔒</span>
+    </button>
+
+    <button class="menu-item" disabled>
+        Gestionar solicitudes
+        <span class="candado">🔒</span>
+    </button>
+
+    <button class="menu-item" disabled>
+        Aprobar / Rechazar solicitud
+        <span class="candado">🔒</span>
+    </button>
+
+    <button class="menu-item" disabled>
+        Modificar solicitud
+        <span class="candado">🔒</span>
+    </button>
+
+    <button class="menu-item" disabled>
+        Configurar estados
+        <span class="candado">🔒</span>
+    </button>
+
+
+    <p class="menu-titulo">PARAMETRIZACIÓN</p>
+
+    <button class="menu-item" data-seccion="certificados">
+        Tipos de certificados
+    </button>
+
+    <button class="menu-item" data-seccion="plantillas">
+        Plantillas
+    </button>
+
+    <button class="menu-item" data-seccion="requisitos">
+        Requisitos
+    </button>
+
+</nav>
+
+
+        <div class="sidebar-footer">
+            <button id="cerrarSesion" class="btn-salir">
+                Cerrar sesión
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="contenido-principal">
+
+        <!-- Barra superior -->
+        <header class="barra-superior">
+
+            <div>
+                <h3>Universidad del Pacífico</h3>
+                <p>Registro y Control Académico</p>
+            </div>
+
+            <div class="perfil">
+                <div class="avatar">AD</div>
+                <div>
+                    <strong>Administrador</strong>
+                    <p>ORYCA</p>
+                </div>
+            </div>
+
+        </header>
+
+        <!-- Sección de inicio -->
+        <section id="inicio" class="seccion activa">
+
+            <h1>Panel administrativo</h1>
+
+            <p class="descripcion">
+                Bienvenido al sistema de parametrización
+                de constancias y certificados académicos.
+            </p>
+
+            <div class="tarjetas-resumen">
+
+                <div class="tarjeta">
+                    <h3>Tipos de certificados</h3>
+                    <span id="totalCertificados">0</span>
+                    <p>Certificados registrados</p>
+                </div>
+
+                <div class="tarjeta">
+                    <h3>Plantillas</h3>
+                    <span id="totalPlantillas">0</span>
+                    <p>Plantillas disponibles</p>
+                </div>
+
+                <div class="tarjeta">
+                    <h3>Requisitos</h3>
+                    <span id="totalRequisitos">0</span>
+                    <p>Requisitos configurados</p>
+                </div>
+
+            </div>
+
+            <div class="bienvenida">
+                <h2>Gestión de constancias y certificados</h2>
+
+                <p>
+                    Desde este panel podrás configurar los
+                    tipos de certificados, administrar sus
+                    plantillas y establecer los requisitos
+                    necesarios para cada documento.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Sección de certificados -->
+        <section id="certificados" class="seccion">
+
+            <div class="encabezado-seccion">
+                <div>
+                    <h1>Tipos de certificados</h1>
+                    <p>Administra los documentos académicos.</p>
+                </div>
+
+                <button id="nuevoCertificado" class="btn-primario">
+                    + Nuevo certificado
+                </button>
+            </div>
+
+            <input
+                type="search"
+                id="buscarCertificado"
+                class="buscador"
+                placeholder="Buscar certificado..."
+            >
+
+            <div class="tabla-contenedor">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Tipo</th>
+                            <th>Plantilla</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaCertificados">
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Sección de plantillas -->
+        <section id="plantillas" class="seccion">
+
+            <div class="encabezado-seccion">
+
+                <div>
+                    <h1>Plantillas institucionales</h1>
+                    <p>Gestiona las plantillas de certificados.</p>
+                </div>
+
+                <button id="nuevaPlantilla" class="btn-primario">
+                    + Nueva plantilla
+                </button>
+
+            </div>
+
+            <div id="listaPlantillas"></div>
+
+        </section>
+
+        <!-- Sección de requisitos -->
+        <section id="requisitos" class="seccion">
+
+            <div class="encabezado-seccion">
+
+                <div>
+                    <h1>Configuración de requisitos</h1>
+                    <p>Establece los requisitos de cada certificado.</p>
+                </div>
+
+                <button id="nuevoRequisito" class="btn-primario">
+                    + Nuevo requisito
+                </button>
+
+            </div>
+
+            <div id="listaRequisitos"></div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 Universidad del Pacífico |
+            ACE UNPA - Equipo 8
+        </footer>
+
+    </main>
+
+
+<!-- Ventana modal para certificados -->
+<div id="modalCertificado" class="modal">
+
+    <div class="modal-contenido">
+
+        <div class="modal-encabezado">
+
+            <div>
+                <h2 id="tituloModal">Nuevo certificado</h2>
+                <p>Configura un documento académico.</p>
+            </div>
+
+            <button id="cerrarModal" class="btn-cerrar"
+                type="button">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="formCertificado">
+
+            <div class="campo">
+                <label for="codigoCertificado">
+                    Código del certificado *
+                </label>
+
+                <input
+                    type="text"
+                    id="codigoCertificado"
+                    placeholder="Ej. CERT-001"
+                    maxlength="20"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="nombreCertificado">
+                    Nombre del documento *
+                </label>
+
+                <input
+                    type="text"
+                    id="nombreCertificado"
+                    placeholder="Ej. Certificado de notas"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="tipoCertificado">
+                    Tipo de documento *
+                </label>
+
+                <select id="tipoCertificado" required>
+                    <option value="">Seleccionar tipo</option>
+                    <option value="Certificado">Certificado</option>
+                    <option value="Constancia">Constancia</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="plantillaCertificado">
+                    Plantilla asignada
+                </label>
+
+                <select id="plantillaCertificado">
+                    <option value="">Sin plantilla asignada</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="descripcionCertificado">
+                    Descripción
+                </label>
+
+                <textarea
+                    id="descripcionCertificado"
+                    rows="3"
+                    placeholder="Describe la finalidad del documento..."
+                ></textarea>
+            </div>
+
+            <div class="campo">
+                <label for="estadoCertificado">Estado</label>
+
+                <select id="estadoCertificado">
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                </select>
+            </div>
+
+            <p id="errorCertificado"
+                class="mensaje-error" role="alert">
+            </p>
+
+            <div class="modal-acciones">
+
+                <button
+                    type="button"
+                    id="cancelarCertificado"
+                    class="btn-secundario"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-primario"
+                >
+                    Guardar certificado
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     VENTANA MODAL DE PLANTILLAS
+     ========================================== -->
+
+<div id="modalPlantilla" class="modal">
+
+    <div class="modal-contenido">
+
+        <div class="modal-encabezado">
+
+            <div>
+                <h2 id="tituloModalPlantilla">
+                    Nueva plantilla
+                </h2>
+
+                <p>Registra un formato institucional.</p>
+            </div>
+
+            <button
+                type="button"
+                id="cerrarModalPlantilla"
+                class="btn-cerrar"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <form id="formPlantilla">
+
+            <div class="campo">
+
+                <label for="codigoPlantilla">
+                    Código de plantilla *
+                </label>
+
+                <input
+                    type="text"
+                    id="codigoPlantilla"
+                    placeholder="Ej. PLT-001"
+                    maxlength="20"
+                    required
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="nombrePlantilla">
+                    Nombre de la plantilla *
+                </label>
+
+                <input
+                    type="text"
+                    id="nombrePlantilla"
+                    placeholder="Nombre de la plantilla"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="archivoPlantilla">
+                    Archivo institucional *
+                </label>
+
+                <div class="zona-archivo">
+
+                    <input
+                        type="file"
+                        id="archivoPlantilla"
+                        accept=".pdf,.docx"
+                        required
+                    >
+
+                    <p>Formatos permitidos: PDF y DOCX</p>
+
+                    <p>Tamaño máximo: 5 MB</p>
+
+                    <p id="nombreArchivoPlantilla"></p>
+
+                </div>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="descripcionPlantilla">
+                    Descripción
+                </label>
+
+                <textarea
+                    id="descripcionPlantilla"
+                    rows="3"
+                    placeholder="Describe la finalidad de la plantilla..."
+                ></textarea>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="estadoPlantilla">
+                    Estado
+                </label>
+
+                <select id="estadoPlantilla">
+
+                    <option value="Activo">
+                        Activo
+                    </option>
+
+                    <option value="Inactivo">
+                        Inactivo
+                    </option>
+
+                </select>
+
+            </div>
+
+            <p
+                id="errorPlantilla"
+                class="mensaje-error"
+                role="alert"
+            ></p>
+
+            <div class="modal-acciones">
+
+                <button
+                    type="button"
+                    id="cancelarPlantilla"
+                    class="btn-secundario"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-primario"
+                >
+                    Guardar plantilla
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ==========================================
+     VENTANA MODAL DE REQUISITOS
+     ========================================== -->
+
+<div id="modalRequisito" class="modal">
+
+    <div class="modal-contenido">
+
+        <div class="modal-encabezado">
+
+            <div>
+                <h2 id="tituloModalRequisito">
+                    Nuevo requisito
+                </h2>
+
+                <p>Configura los requisitos académicos.</p>
+            </div>
+
+            <button
+                type="button"
+                id="cerrarModalRequisito"
+                class="btn-cerrar">
+                &times;
+            </button>
+
+        </div>
+
+        <form id="formRequisito">
+
+            <div class="campo">
+
+                <label for="codigoRequisito">
+                    Código del requisito *
+                </label>
+
+                <input
+                    type="text"
+                    id="codigoRequisito"
+                    placeholder="Ej. REQ-001"
+                    maxlength="20"
+                    required
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="nombreRequisito">
+                    Nombre del requisito *
+                </label>
+
+                <input
+                    type="text"
+                    id="nombreRequisito"
+                    placeholder="Ej. Comprobante de pago"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="certificadoRequisito">
+                    Certificado asociado *
+                </label>
+
+                <select id="certificadoRequisito" required>
+
+                    <option value="">
+                        Seleccionar certificado
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="tipoRequisito">
+                    Tipo de requisito *
+                </label>
+
+                <select id="tipoRequisito" required>
+
+                    <option value="">Seleccionar tipo</option>
+                    <option value="Documento">Documento</option>
+                    <option value="Condición académica">
+                        Condición académica
+                    </option>
+                    <option value="Pago">Pago</option>
+                    <option value="Otro">Otro</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="descripcionRequisito">
+                    Descripción
+                </label>
+
+                <textarea
+                    id="descripcionRequisito"
+                    rows="3"
+                    placeholder="Describe el requisito..."
+                ></textarea>
+
+            </div>
+
+            <div class="campo">
+
+                <label class="opcion-obligatoria">
+
+                    <input
+                        type="checkbox"
+                        id="obligatorioRequisito"
+                        checked
+                    >
+
+                    Requisito obligatorio
+
+                </label>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="estadoRequisito">
+                    Estado
+                </label>
+
+                <select id="estadoRequisito">
+
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+
+                </select>
+
+            </div>
+
+            <p
+                id="errorRequisito"
+                class="mensaje-error"
+                role="alert"
+            ></p>
+
+            <div class="modal-acciones">
+
+                <button
+                    type="button"
+                    id="cancelarRequisito"
+                    class="btn-secundario">
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-primario">
+                    Guardar requisito
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

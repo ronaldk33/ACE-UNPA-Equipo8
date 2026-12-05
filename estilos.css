@@ -1,0 +1,921 @@
+
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Fondo de la página */
+.login-body {
+    min-height: 100vh;
+    background: #edf2ef;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Contenedor principal */
+.login-container {
+    display: flex;
+    width: 950px;
+    max-width: 100%;
+    min-height: 560px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Panel institucional izquierdo */
+.panel-institucional {
+    width: 45%;
+    background: linear-gradient(145deg, #104632, #208052);
+    color: white;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Logo de la universidad */
+.logo img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    margin-bottom: 25px;
+}
+
+.panel-institucional h1 {
+    font-size: 42px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.panel-institucional h2 {
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.panel-institucional p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #e0eee5;
+}
+
+/* Nombre de la oficina */
+.oficina {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Panel derecho */
+.panel-login {
+    width: 55%;
+    padding: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.panel-login h2 {
+    color: #104632;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: #718078;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+/* Campos del formulario */
+.campo {
+    margin-bottom: 22px;
+}
+
+.campo label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #263a30;
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d2dad5;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.campo input:focus {
+    border-color: #208052;
+    box-shadow: 0 0 0 3px rgba(32, 128, 82, 0.12);
+}
+
+/* Campo de contraseña */
+.campo-password {
+    position: relative;
+}
+
+.campo-password input {
+    padding-right: 80px;
+}
+
+#mostrarPassword {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #208052;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Botón iniciar sesión */
+.btn-login {
+    width: 100%;
+    padding: 15px;
+    background: #176743;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: #104632;
+    transform: translateY(-2px);
+}
+
+/* Mensajes de error */
+.mensaje-error {
+    color: #c62828;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* Pie de página */
+.panel-login footer {
+    text-align: center;
+    color: #87938b;
+    font-size: 12px;
+    margin-top: 35px;
+    line-height: 1.8;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 768px) {
+
+    .login-container {
+        flex-direction: column;
+        max-width: 480px;
+    }
+
+    .panel-institucional {
+        width: 100%;
+        padding: 30px;
+    }
+
+    .panel-login {
+        width: 100%;
+        padding: 30px;
+    }
+
+    .panel-institucional h1 {
+        font-size: 32px;
+    }
+
+    .logo img {
+        width: 90px;
+        height: 90px;
+    }
+}
+
+
+
+/* ==========================================
+   PANEL ADMINISTRATIVO - ACE UNPA
+   ========================================== */
+
+/* Fondo del panel administrativo */
+.dashboard-body {
+    display: flex;
+    min-height: 100vh;
+    background: #f2f5f3;
+    color: #263a30;
+}
+
+/* Menú lateral */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: linear-gradient(180deg, #104632, #176743);
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Logo del menú */
+.sidebar-logo {
+    text-align: center;
+    padding: 20px 0 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-logo img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.sidebar-logo h2 {
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.sidebar-logo p {
+    font-size: 13px;
+    color: #c4dfce;
+    margin-top: 6px;
+}
+
+/* Opciones del menú */
+.menu {
+    margin-top: 25px;
+}
+
+.menu-titulo {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #a6cbb5;
+    margin: 25px 0 12px;
+}
+
+.menu-item {
+    width: 100%;
+    padding: 14px 15px;
+    margin-bottom: 7px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #e0eee5;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+}
+
+.menu-item.activo {
+    background: #ffffff25;
+    color: white;
+    font-weight: 600;
+    border-left: 4px solid #82d5a5;
+}
+
+/* Botón cerrar sesión */
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.btn-salir {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-salir:hover {
+    background: #b83232;
+    border-color: #b83232;
+}
+
+/* Contenido principal */
+.contenido-principal {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra superior */
+.barra-superior {
+    background: white;
+    padding: 20px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e1e8e3;
+}
+
+.barra-superior h3 {
+    color: #104632;
+    font-size: 18px;
+}
+
+.barra-superior p {
+    color: #75847b;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* Perfil del administrador */
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    background: #deeee4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #176743;
+    font-weight: bold;
+}
+
+/* Secciones del panel */
+.seccion {
+    display: none;
+    padding: 35px;
+    animation: aparecer 0.3s ease;
+}
+
+.seccion.activa {
+    display: block;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.seccion h1 {
+    font-size: 30px;
+    color: #104632;
+    margin-bottom: 10px;
+}
+
+.descripcion {
+    font-size: 15px;
+    color: #718078;
+    line-height: 1.6;
+}
+
+/* Tarjetas de resumen */
+.tarjetas-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e9e4;
+    border-top: 4px solid #208052;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.tarjeta h3 {
+    font-size: 16px;
+    color: #4c6054;
+}
+
+.tarjeta span {
+    display: block;
+    font-size: 42px;
+    font-weight: bold;
+    color: #176743;
+    margin: 15px 0;
+}
+
+.tarjeta p {
+    font-size: 13px;
+    color: #829087;
+}
+
+/* Mensaje de bienvenida */
+.bienvenida {
+    background: white;
+    border: 1px solid #e2e9e4;
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 30px;
+}
+
+.bienvenida h2 {
+    color: #104632;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.bienvenida p {
+    color: #718078;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Encabezados de las secciones */
+.encabezado-seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.encabezado-seccion p {
+    color: #718078;
+    font-size: 14px;
+}
+
+/* Botones principales */
+.btn-primario {
+    background: #176743;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primario:hover {
+    background: #104632;
+    transform: translateY(-2px);
+}
+
+/* Buscador */
+.buscador {
+    width: 350px;
+    max-width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #d2dad5;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    outline: none;
+    margin-bottom: 20px;
+}
+
+.buscador:focus {
+    border-color: #208052;
+    box-shadow: 0 0 0 3px rgba(32, 128, 82, 0.12);
+}
+
+/* Tabla de certificados */
+.tabla-contenedor {
+    background: white;
+    border: 1px solid #e2e9e4;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.tabla-contenedor table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 700px;
+}
+
+.tabla-contenedor th {
+    background: #e7f1eb;
+    color: #104632;
+    padding: 17px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tabla-contenedor td {
+    padding: 17px;
+    border-bottom: 1px solid #edf1ee;
+    font-size: 14px;
+    color: #43554a;
+}
+
+.tabla-contenedor tbody tr:hover {
+    background: #f6faf7;
+}
+
+/* Estados de los certificados */
+.estado-activo {
+    background: #dff3e6;
+    color: #176743;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.estado-inactivo {
+    background: #fce4e4;
+    color: #b83232;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Botones de acciones */
+.btn-editar,
+.btn-estado {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.btn-editar {
+    background: #e3eee7;
+    color: #176743;
+}
+
+.btn-editar:hover {
+    background: #c9e2d1;
+}
+
+.btn-estado {
+    background: #fbe8dc;
+    color: #a85b24;
+}
+
+.btn-estado:hover {
+    background: #f5d4bc;
+}
+
+/* Listado de plantillas y requisitos */
+#listaPlantillas,
+#listaRequisitos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Pie de página */
+.dashboard-footer {
+    margin-top: auto;
+    padding: 22px;
+    text-align: center;
+    color: #87938b;
+    font-size: 12px;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 900px) {
+
+    .tarjetas-resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .contenido-principal {
+        margin-left: 220px;
+        width: calc(100% - 220px);
+    }
+
+    .encabezado-seccion {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .contenido-principal {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .barra-superior {
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .seccion {
+        padding: 20px;
+    }
+}
+
+/* ==========================================
+   VENTANAS MODALES
+   ========================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    backdrop-filter: blur(3px);
+}
+
+.modal.abierto {
+    display: flex;
+}
+
+.modal-contenido {
+    background: white;
+    width: 550px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    animation: aparecer 0.25s ease;
+}
+
+.modal-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #e2e9e4;
+}
+
+.modal-encabezado h2 {
+    font-size: 24px;
+    color: #104632;
+    margin-bottom: 6px;
+}
+
+.modal-encabezado p {
+    color: #718078;
+    font-size: 13px;
+}
+
+.btn-cerrar {
+    background: transparent;
+    border: none;
+    color: #718078;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.btn-cerrar:hover {
+    color: #c62828;
+}
+
+/* Selectores y áreas de texto */
+
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d2dad5;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    color: #263a30;
+    outline: none;
+}
+
+.campo textarea {
+    resize: vertical;
+}
+
+.campo select:focus,
+.campo textarea:focus {
+    border-color: #208052;
+    box-shadow: 0 0 0 3px rgba(32, 128, 82, 0.12);
+}
+
+/* Botones inferiores */
+
+.modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e9e4;
+}
+
+.btn-secundario {
+    background: white;
+    border: 1px solid #d2dad5;
+    border-radius: 8px;
+    padding: 12px 20px;
+    color: #43554a;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-secundario:hover {
+    background: #edf2ef;
+}
+
+
+/* ==========================================
+   OPCIONES DESHABILITADAS DEL MENÚ
+   ========================================== */
+
+.menu-item:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-item:disabled:hover {
+    background: transparent;
+    color: #e0eee5;
+}
+
+.candado {
+    font-size: 11px;
+}
+
+/* Ajustar el espacio del menú lateral */
+
+.menu-titulo {
+    font-size: 10px;
+    margin: 18px 0 10px;
+}
+
+.menu-item {
+    padding: 12px;
+    margin-bottom: 5px;
+}
+
+.sidebar-logo {
+    padding: 10px 0 20px;
+}
+
+.menu {
+    margin-top: 10px;
+}
+
+
+/* ==========================================
+   GESTIÓN DE PLANTILLAS
+   ========================================== */
+
+.zona-archivo {
+    border: 2px dashed #a3c6b0;
+    background: #f6faf7;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.zona-archivo:hover {
+    border-color: #208052;
+    background: #e7f1eb;
+}
+
+.zona-archivo input {
+    background: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.zona-archivo p {
+    color: #718078;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+#nombreArchivoPlantilla {
+    color: #176743;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Tarjetas de plantillas */
+
+.tarjeta-plantilla {
+    background: white;
+    border: 1px solid #e2e9e4;
+    border-radius: 12px;
+    border-top: 4px solid #208052;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: 0.3s;
+}
+
+.tarjeta-plantilla:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.tarjeta-plantilla h3 {
+    color: #104632;
+    margin-bottom: 12px;
+}
+
+.tarjeta-plantilla p {
+    color: #718078;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.icono-plantilla {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.acciones-plantilla {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.btn-visualizar {
+    background: #e0ecfa;
+    color: #2459a6;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.btn-visualizar:hover {
+    background: #c9dff5;
+}
